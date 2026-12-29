@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kanban board</title>
+    <meta
+      name="description"
+      content="Kanban board with drag and drop, WIP limits, checklists and keyboard support."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0d4a3d" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d4a3d'/%3E%3Cpath d='M6 7h5v18H6zM13.5 7h5v11h-5zM21 7h5v7h-5z' fill='%23ffd23f'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap"
+    />
+  </head>
+  <body>
+    <div class="toolbar">
+      <h1>New website launch</h1>
+      <div class="people" id="people" role="group" aria-label="Show cards of one person"></div>
+      <button class="button ghost" id="reset">Reset</button>
+    </div>
+    <main class="board" id="board"></main>
+    <p class="sr-only" id="status" role="status"></p>
+    <p class="sr-only" id="card-help">
+      Enter opens the card. Shift with the arrow keys moves the card.
+    </p>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <dialog id="editor">
+      <form id="editor-form">
+        <h2 id="editor-title"></h2>
+        <label>Task<input class="field" name="title" maxlength="90" required /></label>
+        <div class="field-row">
+          <label>Type<select class="field" name="tag"></select></label>
+          <label>Assignee<select class="field" name="assignee"></select></label>
+          <label>Column<select class="field" name="column"></select></label>
+        </div>
+        <div>
+          <strong>Checklist</strong>
+          <div class="checklist" id="checklist"></div>
+          <div class="new-item">
+            <input
+              class="field"
+              id="new-item"
+              maxlength="60"
+              placeholder="New item"
+              aria-label="New item"
+            />
+            <button class="button ghost" type="button" id="add-item">Add</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="button">Save</button>
+          <button class="button ghost" type="button" id="cancel">Cancel</button>
+          <button class="button ghost danger" type="button" id="delete">Delete</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "kanban-board",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kanban board with drag and drop, WIP limits and keyboard support",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
